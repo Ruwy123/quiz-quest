@@ -144,6 +144,9 @@ const finalStreak = document.getElementById("final-streak");
 const XPgained = document.getElementById("xp-gained");
 const ScoreVal = document.getElementById("highval");
 
+//xp
+let xp = Number(localStorage.getItem("xp") || 0);
+let mistakes = 0;
 //mode buttons
 document.getElementById("classic").addEventListener("click", () => {
   currentMode = "classic";
@@ -182,7 +185,7 @@ function startQuiz(level) {
   currentIndex = 0;
   score = 0;
   streak = 0;
-
+  mistakes = 0;
   bestStreak = 0;
 
   if (currentMode === "classic" || currentMode === "timeattack") {
@@ -289,6 +292,7 @@ function handleAnswers(selectedIndex, clickedbtn) {
     const correctbtn = Answergrid.querySelector(`[data-index='${correct}']`);
     if (correctbtn) correctbtn.classList.add("correct");
     streak = 0;
+    mistakes++;
   }
 
   updatedisplay();
@@ -394,6 +398,9 @@ function useSkip() {
 let levelnum = Number(localStorage.getItem("value") || 1);
 ScoreVal.textContent = localStorage.getItem("highScore") || 0;
 Levelval.textContent = levelnum;
+
+let perfectrun = mistakes === 0;
+let XPGained = 0;
 function endQuiz() {
   clearInterval(timerInterval);
   levelnum++;
@@ -410,6 +417,7 @@ function endQuiz() {
 
   Accuracy.textContent = `${accuracy}%`;
   finalStreak.textContent = bestStreak;
+
   document.activeElement.blur();
   endScreen.setAttribute("aria-hidden", "true");
 }
